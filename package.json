@@ -1,0 +1,23 @@
+{
+  "name": "movimenta-novo-gama",
+  "version": "1.0.0",
+  "description": "MVP do sistema de agendamento esportivo municipal Movimenta Novo Gama (HTML, CSS, JavaScript, Node.js e MySQL)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:demo": "node server.js --demo",
+    "dev": "node --watch server.js",
+    "testar": "node testes/testar-regras.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "mysql2": "^3.26.6"
+  }
+}
