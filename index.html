@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movimenta Novo Gama · Agendamento Esportivo</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <!-- TELA DE AUTENTICAÇÃO (LOGIN E CADASTRO) - o sistema só abre após login (RN04) -->
+  <div id="auth-view" class="auth-layout">
+    <aside class="auth-story">
+      <div class="brand brand-light">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3a14 14 0 0 0 0 18M3 12h18"></path>
+          </svg>
+        </div>
+        <div>
+          <strong>Movimenta<span class="brand-dot">.</span></strong>
+          <span>NOVO GAMA</span>
+        </div>
+      </div>
+
+      <div class="auth-story-content">
+        <p class="eyebrow">ESPORTE COMUNITÁRIO GRATUITO</p>
+        <h1>Reserve sua vaga nas quadras da <span>nossa cidade.</span></h1>
+        <p>
+          Acompanhe turmas disponíveis, gerencie seus agendamentos semanais e participe
+          das atividades esportivas gratuitas do município.
+        </p>
+        <div class="auth-court">
+          <div class="court-line"></div>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M6.5 6.5c3.5 3.5 7.5 3.5 11 0M6.5 17.5c3.5-3.5 7.5-3.5 11 0"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="auth-footer">
+        <span>PREFEITURA DE NOVO GAMA · GO</span>
+        <span>MVP · ATIVIDADE 3</span>
+      </div>
+    </aside>
+
+    <section class="auth-form-side">
+      <!-- FORMULÁRIO DE LOGIN -->
+      <div id="login-box" class="auth-form">
+        <p class="section-kicker">ACESSO AO SISTEMA</p>
+        <h2>Entrar na plataforma</h2>
+        <p class="muted">Informe seu e-mail e senha cadastrados para acessar o sistema.</p>
+
+        <form id="login-form" novalidate>
+          <label>
+            E-mail
+            <input type="email" id="login-email" placeholder="seuemail@exemplo.com" autocomplete="username" required />
+          </label>
+          <label>
+            Senha
+            <input type="password" id="login-senha" placeholder="••••••••" autocomplete="current-password" required />
+          </label>
+          <button type="submit" class="btn btn-dark auth-submit">
+            <span>Entrar no sistema</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <button type="button" class="public-link" onclick="toggleAuthMode('register')">
+          Ainda não tem cadastro? Criar conta de morador →
+        </button>
+
+        <p class="secure-note">Proteção de dados conforme LGPD · Limite de 2 reservas/semana</p>
+      </div>
+
+      <!-- FORMULÁRIO DE CADASTRO -->
+      <div id="register-box" class="auth-form register-form hidden">
+        <p class="section-kicker">NOVO MORADOR</p>
+        <h2>Criar cadastro gratuito</h2>
+        <p class="muted">Preencha seus dados para agendar aulas esportivas em Novo Gama.</p>
+
+        <form id="register-form" novalidate>
+          <label>
+            Nome completo *
+            <input type="text" id="reg-nome" placeholder="Ex.: Lucas Pereira" autocomplete="name" required />
+          </label>
+
+          <div class="form-row">
+            <label>
+              CPF *
+              <input type="text" id="reg-cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" required />
+            </label>
+            <label>
+              Data de nascimento *
+              <input type="date" id="reg-nascimento" autocomplete="bday" required />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Telefone / WhatsApp *
+              <input type="text" id="reg-telefone" placeholder="(61) 99999-0000" inputmode="tel" maxlength="15" autocomplete="tel" required />
+            </label>
+            <label>
+              CEP *
+              <input type="text" id="reg-cep" placeholder="72860-000" value="72860-000" inputmode="numeric" maxlength="9" required />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Bairro *
+              <input type="text" id="reg-bairro" placeholder="Ex.: Pedregal" required />
+            </label>
+            <label>
+              Cidade / UF *
+              <select id="reg-cidade">
+                <option value="Novo Gama">Novo Gama - GO</option>
+                <option value="Valparaíso de Goiás">Valparaíso de Goiás - GO</option>
+                <option value="Brasília">Brasília - DF</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Logradouro e número *
+            <input type="text" id="reg-logradouro" placeholder="Rua 10, Quadra 04, Casa 12" autocomplete="street-address" required />
+          </label>
+
+          <div class="form-row">
+            <label>
+              E-mail *
+              <input type="email" id="reg-email" placeholder="seuemail@exemplo.com" autocomplete="email" required />
+            </label>
+            <label>
+              Senha (mín. 6, com letras e números) *
+              <input type="password" id="reg-senha" placeholder="Crie uma senha" autocomplete="new-password" required />
+            </label>
+          </div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="reg-lgpd" />
+            <span>
+              Concordo com o tratamento dos meus dados pessoais para gestão das atividades esportivas
+              do programa Movimenta Novo Gama (LGPD). *
+            </span>
+          </label>
+
+          <button type="submit" class="btn btn-dark auth-submit">
+            <span>Concluir cadastro</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <button type="button" class="public-link" onclick="toggleAuthMode('login')">
+          ← Já tenho conta. Fazer login
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- APLICAÇÃO PRINCIPAL -->
+  <div id="main-app" class="app-shell hidden">
+    <div id="mobile-backdrop" class="nav-backdrop hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <button type="button" class="brand-button" onclick="navigateTo('turmas')">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1b8a5a" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3a14 14 0 0 0 0 18M3 12h18"></path>
+            </svg>
+          </div>
+          <div>
+            <strong>Movimenta<span class="brand-dot">.</span></strong>
+            <span>NOVO GAMA</span>
+          </div>
+        </div>
+      </button>
+
+      <div class="program-label">
+        <span class="tiny-dot"></span>
+        <span>GINÁSIO COMUNITÁRIO</span>
+      </div>
+
+      <div class="nav-label">NAVEGAÇÃO</div>
+      <button type="button" class="nav-item active" data-page="turmas" onclick="navigateTo('turmas')">
+        <span>Turmas Disponíveis</span>
+        <span class="active-dot"></span>
+      </button>
+
+      <button type="button" class="nav-item" data-page="reservas" onclick="navigateTo('reservas')">
+        <span>Minhas Reservas</span>
+        <span id="nav-reservas-count" class="nav-count">0</span>
+      </button>
+
+      <button type="button" class="nav-item" data-page="perfil" onclick="navigateTo('perfil')">
+        <span>Meu Perfil</span>
+      </button>
+
+      <div id="management-section" data-roles="PROFESSOR,ADMIN">
+        <div class="nav-label management-label">GESTÃO E AULAS</div>
+        <button type="button" class="nav-item" data-page="chamada" data-roles="PROFESSOR,ADMIN" onclick="navigateTo('chamada')">
+          <span>Chamada (Professor)</span>
+        </button>
+        <button type="button" class="nav-item" data-page="admin" data-roles="ADMIN" onclick="navigateTo('admin')">
+          <span>Painel Admin</span>
+        </button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="community-card">
+          <div class="mini-sport">
+            <span><strong>Regras do Programa</strong></span>
+          </div>
+          <p>Até 2 aulas/semana. Cancele com 2h de antecedência para evitar bloqueio de 7 dias.</p>
+          <span class="community-line"></span>
+        </div>
+
+        <button type="button" class="access-link" onclick="logout()">
+          <span>Sair da conta</span>
+          <span>→</span>
+        </button>
+
+        <div class="city-footer">
+          <div class="city-symbol">N<span>G</span></div>
+          <div>
+            PREFEITURA MUNICIPAL
+            <strong>NOVO GAMA · GO</strong>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="main-shell">
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button type="button" class="icon-button mobile-menu" onclick="toggleMobileSidebar(true)" aria-label="Abrir menu">
+            ☰
+          </button>
+          <nav class="breadcrumb">
+            <span>Movimenta Novo Gama</span>
+            <span>/</span>
+            <strong id="breadcrumb-title">Turmas Disponíveis</strong>
+          </nav>
+        </div>
+
+        <div class="header-right">
+          <div class="prototype-label">
+            <span></span>
+            <span id="current-role-badge">PERFIL: ALUNO</span>
+          </div>
+          <div class="header-separator"></div>
+          <button type="button" class="icon-button" title="Ver regras do sistema" onclick="openRulesModal()">
+            ?
+          </button>
+          <button id="header-avatar" type="button" class="avatar" onclick="navigateTo('perfil')" title="Meu perfil">
+            --
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <!-- PÁGINA 1: TURMAS DISPONÍVEIS -->
+        <section id="page-turmas" class="page-section">
+          <div class="welcome-section">
+            <div>
+              <p class="section-kicker">PROGRAMA ESPORTIVO MUNICIPAL</p>
+              <h1>Olá, <span id="welcome-name"></span> <span id="greeting-period" class="greeting-period"></span></h1>
+              <p>Escolha uma modalidade abaixo e garanta sua vaga gratuita nas quadras de Novo Gama.</p>
+            </div>
+
+            <div class="weekly-card">
+              <div class="weekly-heading">
+                <span class="weekly-icon">📅</span>
+                <span>Limite semanal de reservas</span>
+                <strong id="weekly-counter">0 <span>/ 2</span></strong>
+              </div>
+              <div class="weekly-progress">
+                <span id="weekly-progress-bar" style="width: 0%;"></span>
+              </div>
+              <div class="weekly-foot">
+                <span id="weekly-status-text">2 vagas disponíveis nesta semana</span>
+                <span id="weekly-range">Seg – Dom</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="blocked-banner" class="info-strip hidden" style="background: #fef2f2; border-color: #fecaca; color: #991b1b;">
+            <p id="blocked-banner-text"></p>
+          </div>
+
+          <div class="info-strip">
+            <p>
+              <strong>Aviso importante:</strong> Reservas são exclusivas para moradores de Novo Gama dentro da faixa etária da turma.
+              <span>Cancelamentos com menos de 2h ou faltas geram bloqueio de 7 dias.</span>
+            </p>
+            <button type="button" onclick="openRulesModal()">Ver regras completas →</button>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <h2>Turmas da Semana</h2>
+              <p>Consulte horários, faixa etária, vagas confirmadas e fila de espera, direto do banco de dados.</p>
+            </div>
+            <div class="week-label">
+              <span id="week-reference-label">Semana de referência</span>
+              <span class="week-tag">ATIVA</span>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-chips" id="modality-chips">
+              <button type="button" class="filter-chip selected" data-modality="TODAS" onclick="setModalityFilter('TODAS')">Todas</button>
+              <button type="button" class="filter-chip" data-modality="Futsal" onclick="setModalityFilter('Futsal')">Futsal</button>
+              <button type="button" class="filter-chip" data-modality="Vôlei" onclick="setModalityFilter('Vôlei')">Vôlei</button>
+              <button type="button" class="filter-chip" data-modality="Basquete" onclick="setModalityFilter('Basquete')">Basquete</button>
+            </div>
+
+            <div class="filter-tools">
+              <label class="search-box">
+                <span>🔍</span>
+                <input type="text" id="search-input" placeholder="Buscar modalidade ou quadra..." oninput="renderTurmas()" />
+              </label>
+
+              <select id="period-filter" onchange="renderTurmas()">
+                <option value="TODOS">Todos os turnos</option>
+                <option value="Manhã">Manhã</option>
+                <option value="Tarde">Tarde</option>
+                <option value="Noite">Noite</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="results-line">
+            <span>Exibindo <strong id="results-count">0</strong> turmas ativas</span>
+            <span>Ordenado por dia e horário</span>
+          </div>
+
+          <div id="turmas-grid" class="class-grid"></div>
+
+          <div class="bottom-note">
+            <span>ℹ️ Quando uma turma atinge 100% da capacidade, sua inscrição entra automaticamente na Fila de Espera (ordem de chegada).</span>
+            <span class="bottom-note-right">Base: movimenta_novo_gama</span>
+          </div>
+        </section>
+
+        <!-- PÁGINA 2: MINHAS RESERVAS -->
+        <section id="page-reservas" class="page-section hidden">
+          <div class="page-heading">
+            <p class="section-kicker">HISTÓRICO E AGENDA</p>
+            <h1>Minhas Reservas</h1>
+            <p>Acompanhe suas aulas confirmadas, posição na lista de espera e cancelamentos.</p>
+          </div>
+
+          <div class="tabs">
+            <button type="button" class="selected" data-tab="ativas" onclick="setReservasTab('ativas')">
+              Ativas e Fila de Espera <span id="tab-count-ativas">0</span>
+            </button>
+            <button type="button" data-tab="historico" onclick="setReservasTab('historico')">
+              Canceladas / Histórico <span id="tab-count-historico">0</span>
+            </button>
+          </div>
+
+          <div id="reservas-list" class="booking-list"></div>
+        </section>
+
+        <!-- PÁGINA 3: MEU PERFIL -->
+        <section id="page-perfil" class="page-section hidden">
+          <div class="page-heading">
+            <p class="section-kicker">DADOS CADASTRAIS</p>
+            <h1>Meu Perfil</h1>
+            <p>Consulte seus dados pessoais, endereço vinculado e situação de elegibilidade.</p>
+          </div>
+
+          <div class="profile-layout">
+            <div class="panel profile-summary">
+              <div id="profile-big-avatar" class="profile-avatar">--</div>
+              <h2 id="profile-card-name">—</h2>
+              <p id="profile-card-role" class="muted">—</p>
+              <div class="profile-summary-line">
+                <span id="profile-residency-status">—</span>
+              </div>
+              <button type="button" class="back-link" onclick="logout()">
+                Sair da conta
+              </button>
+            </div>
+
+            <div class="panel profile-fields">
+              <div class="form-row">
+                <label>
+                  Nome completo
+                  <input type="text" id="prof-nome" readonly />
+                </label>
+                <label>
+                  CPF
+                  <input type="text" id="prof-cpf" readonly />
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label>
+                  Data de nascimento
+                  <input type="date" id="prof-nascimento" readonly />
+                </label>
+                <label>
+                  E-mail
+                  <input type="email" id="prof-email" readonly />
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label>
+                  Telefone
+                  <input type="text" id="prof-telefone" maxlength="15" />
+                </label>
+                <label>
+                  Bairro
+                  <input type="text" id="prof-bairro" />
+                </label>
+              </div>
+
+              <label>
+                Logradouro
+                <input type="text" id="prof-logradouro" />
+              </label>
+
+              <button type="button" class="btn btn-dark" onclick="saveProfileChanges()">
+                Salvar alterações de contato
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PÁGINA 4: CHAMADA (PROFESSOR) -->
+        <section id="page-chamada" class="page-section hidden">
+          <div class="page-heading">
+            <p class="section-kicker">CONTROLE DE FREQUÊNCIA</p>
+            <h1>Registro de Chamada</h1>
+            <p>Marque presença ou falta dos alunos confirmados. Faltas aplicam bloqueio automático de 7 dias.</p>
+          </div>
+
+          <div class="panel">
+            <div class="teacher-toolbar">
+              <div>
+                <label for="chamada-turma-select">SELECIONE A TURMA E DATA DA AULA</label>
+                <select id="chamada-turma-select" onchange="renderChamada()"></select>
+              </div>
+              <span class="subtle-badge">Apenas reservas CONFIRMADO aparecem na chamada</span>
+            </div>
+
+            <div class="panel-heading">
+              <div>
+                <h3 id="chamada-titulo">Lista de Alunos Confirmados</h3>
+                <p id="chamada-subtitulo"></p>
+              </div>
+              <span id="chamada-total-badge" class="status-pill"><span></span> 0 alunos</span>
+            </div>
+
+            <div class="attendance-table-head">
+              <span>ALUNO</span>
+              <span>FREQUÊNCIA</span>
+            </div>
+
+            <div id="chamada-lista"></div>
+
+            <div class="panel-footer">
+              <span>Ao salvar, os registros são gravados na tabela <strong>presencas</strong> e faltas bloqueiam o aluno por 7 dias.</span>
+              <button type="button" class="btn btn-dark" onclick="salvarChamada()">Salvar chamada</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PÁGINA 5: PAINEL ADMIN -->
+        <section id="page-admin" class="page-section hidden">
+          <div class="heading-with-action">
+            <div class="page-heading">
+              <p class="section-kicker">GESTÃO DE TURMAS</p>
+              <h1>Painel Administrativo</h1>
+              <p>Cadastre novas turmas, acompanhe ocupação das quadras e gerencie o status das ofertas.</p>
+            </div>
+            <button type="button" class="btn btn-dark" onclick="openNewTurmaModal()">+ Nova Turma</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-top"><span>Turmas Ativas</span><span>🏟️</span></div>
+              <strong id="stat-turmas-ativas">0</strong>
+              <p>Ofertas abertas no ginásio</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span>Reservas Confirmadas</span><span>✅</span></div>
+              <strong id="stat-reservas-confirmadas">0</strong>
+              <p>Alunos com vaga garantida</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span>Na Fila de Espera</span><span>⏳</span></div>
+              <strong id="stat-fila-espera">0</strong>
+              <p>Aguardando liberação de vaga</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Turmas Cadastradas</h3>
+                <p>Gerencie capacidade, faixa etária e status de funcionamento.</p>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>MODALIDADE / LOCAL</th>
+                    <th>DIA E HORÁRIO</th>
+                    <th>FAIXA ETÁRIA</th>
+                    <th>OCUPAÇÃO</th>
+                    <th>STATUS</th>
+                    <th>AÇÕES</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-turmas-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="main-footer">
+        <span>Movimenta Novo Gama · MVP Funcional (Atividade Prática 3)</span>
+        <span>HTML5 · CSS3 · JavaScript · Node.js · MySQL</span>
+        <button type="button" onclick="openRulesModal()">Regras de Negócio</button>
+      </footer>
+    </div>
+
+    <!-- NAVEGAÇÃO INFERIOR MOBILE -->
+    <nav class="mobile-bottom-nav">
+      <button type="button" class="selected" data-page="turmas" onclick="navigateTo('turmas')">
+        <span>🏟️</span>
+        <span>Turmas</span>
+      </button>
+      <button type="button" data-page="reservas" onclick="navigateTo('reservas')">
+        <span>📅</span>
+        <span>Reservas</span>
+      </button>
+      <button type="button" data-page="chamada" data-roles="PROFESSOR,ADMIN" onclick="navigateTo('chamada')">
+        <span>📋</span>
+        <span>Chamada</span>
+      </button>
+      <button type="button" data-page="admin" data-roles="ADMIN" onclick="navigateTo('admin')">
+        <span>⚙️</span>
+        <span>Admin</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL GENÉRICO -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModalOnBackdrop(event)">
+    <div class="modal">
+      <button type="button" class="icon-button modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- TOAST DE RETORNO -->
+  <div id="toast" class="toast hidden">
+    <span id="toast-message"></span>
+    <button type="button" onclick="hideToast()">✕</button>
+  </div>
+
+  <script src="scripts/scripts.js"></script>
+</body>
+</html>
